@@ -21,6 +21,41 @@ them, and precisely enough that the system could be rebuilt from them on a diffe
 5. **You approve**, or say what should be different. No code has been touched so far.
 6. Claude changes the code, writes a test for every changed scenario, and verifies the result against the specs.
 
+## Install
+
+```
+/plugin marketplace add Aviah/specmarshal
+/plugin install specmarshal@specmarshal
+```
+
+## Getting started
+
+Open Claude Code in your repo and ask for a change you actually want:
+
+```
+/specmarshal:change <the behavior you want, in your own words>
+```
+
+You do not have to spec the codebase first. The first run in a repo goes like this:
+
+1. **Setup, once per repo.** Claude creates `.specs/README.md`. It also shows you a short section it would like to
+   add to the repo's `CLAUDE.md`, so that everyone working there, with or without the plugin, knows that behavior
+   changes start in the specs. It asks before writing it.
+2. **A spec for what exists.** The part of the system your change touches has no spec yet, so Claude reads the code
+   and writes one, as `.specs/<area>.md`. This makes the first change to an area slower than later ones. Claude
+   tells you what it found on the way, such as comments or tests that contradict the code.
+3. **Questions.** Claude asks about anything your request leaves open about the behavior.
+4. **The review page.** Claude writes `.specs/reviews/<date>-<name>.md`, tells you where it is, and stops.
+5. **Your answer.** Read the page and reply "approved", or say what should be different. Claude updates the specs
+   and the page until you approve. If you reject the change, the specs go back to what they were.
+6. **Code and tests.** Claude implements the change and reports what it verified and what it could not.
+
+Specs, code and tests belong to one change, so commit them together.
+
+**When the approver is someone else.** A product person does not need the repo or Claude Code. Set the review
+format to `html` (see [Review pages](#review-pages)) and send them the file, or use `artifact` to give them a link
+they can comment on. Bring their answer back to the session.
+
 ## Commands
 
 | Command | Use it to |
@@ -29,8 +64,22 @@ them, and precisely enough that the system could be rebuilt from them on a diffe
 | `/specmarshal:sync` | Bring specs and code back in line after one changed without the other, or audit an area |
 | `/specmarshal:bootstrap <area>` | Write specs for existing code: one area, or the whole system |
 
-You do not have to spec a whole codebase before starting. Specs are written one area at a time, when a change
-first touches the area.
+Some examples:
+
+```
+/specmarshal:change members with an overdue loan cannot renew other loans
+/specmarshal:change port the reminder sender from the polling loop to the job queue
+/specmarshal:bootstrap the checkout flow
+/specmarshal:sync
+/specmarshal:sync audit lending
+```
+
+- `sync` with no argument looks at your uncommitted changes. Use it after editing code directly, to bring the
+  specs up to date, and get the behavior change reviewed after the fact.
+- `sync audit <area>` checks an area's spec against the code in both directions and reports the mismatches. It
+  fixes nothing on its own.
+- `bootstrap` writes a spec without changing anything. Use it to read what an area really does before deciding
+  what to change.
 
 ## What a spec looks like
 
@@ -59,23 +108,12 @@ on, with one line in its `CLAUDE.md`:
 - Review format: html
 ```
 
-## Install
-
-```
-/plugin marketplace add Aviah/specmarshal
-/plugin install specmarshal@specmarshal
-```
-
-The first time a command runs in a repo, it creates `.specs/README.md` and offers to add a short section to the
-repo's `CLAUDE.md`, so that everyone working there, with or without the plugin, knows that behavior changes start in
-the specs.
-
 ## Ports
 
 Because the specs describe behavior and not implementation, they are the contract for moving a system to another
 technology or architecture. `/specmarshal:change` handles a port as a change in which no rule may change its
-meaning: every rule the port touches is checked against the current code first, and anything that looks like a bug is reported
-instead of being quietly fixed.
+meaning: every rule the port touches is checked against the current code first, and anything that looks like a bug
+is reported instead of being quietly fixed.
 
 ## Credits
 
