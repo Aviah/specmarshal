@@ -1,4 +1,8 @@
-# SpecMarshal
+<p align="center">
+  <img src=".claude-plugin/icon.png" alt="SpecMarshal icon" width="140">
+</p>
+
+<h1 align="center">SpecMarshal</h1>
 
 A Claude Code plugin for spec-driven development. You ask for a change in behavior. Claude updates the behavior
 specs, a person approves the change on a review page, and only then does Claude change the code.
