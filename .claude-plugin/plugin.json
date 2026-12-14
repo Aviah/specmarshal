@@ -1,0 +1,10 @@
+{
+  "name": "specmarshal",
+  "version": "0.1.0",
+  "description": "Spec-driven development: behavior specs that product people can approve, kept in step with the code. Change specs first, review, then change code.",
+  "author": {
+    "name": "Aviah Laor"
+  },
+  "license": "MIT",
+  "keywords": ["specs", "spec-driven-development", "requirements", "review", "porting"]
+}

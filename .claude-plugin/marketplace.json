@@ -1,0 +1,14 @@
+{
+  "name": "specmarshal",
+  "description": "SpecMarshal: spec-driven development for Claude Code. Behavior specs that product people can approve, kept in step with the code.",
+  "owner": {
+    "name": "Aviah Laor"
+  },
+  "plugins": [
+    {
+      "name": "specmarshal",
+      "source": "./",
+      "description": "Spec-driven development: behavior specs that product people can approve, kept in step with the code."
+    }
+  ]
+}

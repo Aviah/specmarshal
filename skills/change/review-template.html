@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Review: {{TITLE}}</title>
+<style>
+  :root { --ink: #1f2328; --soft: #59636e; --line: #d1d9e0; --bg: #ffffff; --panel: #f6f8fa;
+          --before: #fff1f0; --before-edge: #d1242f; --now: #edfaf0; --now-edge: #1a7f37; }
+  @media (prefers-color-scheme: dark) {
+    :root { --ink: #e6edf3; --soft: #9198a1; --line: #3d444d; --bg: #0d1117; --panel: #151b23;
+            --before: #2c1516; --before-edge: #f85149; --now: #12261e; --now-edge: #3fb950; }
+  }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+         font: 16px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
+  h1 { font-size: 1.7rem; line-height: 1.25; margin: 0 0 .5rem; }
+  h2 { font-size: 1.2rem; margin: 2.5rem 0 .75rem; padding-bottom: .3rem; border-bottom: 1px solid var(--line); }
+  h3 { font-size: 1rem; margin: 1.5rem 0 .5rem; }
+  .meta { color: var(--soft); margin: 0; }
+  .status { display: inline-block; padding: .1rem .6rem; border: 1px solid var(--line); border-radius: 1rem;
+            background: var(--panel); color: var(--ink); font-size: .85rem; }
+  .item { margin: 1rem 0 1.5rem; }
+  .item > p { margin: 0 0 .4rem; font-weight: 600; }
+  .id { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .9em; }
+  .before, .now { margin: .4rem 0; padding: .6rem .9rem; border-left: 4px solid var(--line);
+                         border-radius: 0 .3rem .3rem 0; background: var(--panel); }
+  .before { background: var(--before); border-color: var(--before-edge); }
+  .now { background: var(--now); border-color: var(--now-edge); }
+  .before::before, .now::before { display: block; font-size: .75rem; font-weight: 600; letter-spacing: .04em;
+                                  text-transform: uppercase; color: var(--soft); }
+  .before::before { content: "Before"; }
+  .now::before { content: "Now"; }
+  li { margin: .35rem 0; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Review: {{TITLE}}</h1>
+  <p class="meta">{{DATE}} · requested by {{REQUESTER}} · <span class="status">{{STATUS}}</span></p>
+
+  <h2>In short</h2>
+  <p>{{SUMMARY}}</p>
+
+  <h2>What changes</h2>
+  <h3>{{AREA}}</h3>
+  <!-- One .item per changed, added or removed rule, scenario or flow step. -->
+  <div class="item">
+    <p>Changed rule <span class="id">{{ID}}</span></p>
+    <div class="before">{{PREVIOUS TEXT}}</div>
+    <div class="now">{{NEW TEXT}}</div>
+  </div>
+  <div class="item">
+    <p>Added rule <span class="id">{{ID}}</span></p>
+    <div class="now">{{TEXT}}</div>
+  </div>
+  <div class="item">
+    <p>Removed rule <span class="id">{{ID}}</span></p>
+    <div class="before">{{TEXT}}</div>
+    <p>{{WHY IT GOES}}</p>
+  </div>
+
+  <!-- The remaining sections follow the markdown page one for one: "Corrections to the spec" and "New specs for
+       existing behavior" (only if any), "What stays the same", "Parts and areas", "Questions", "To approve". Use
+       h2, p, ul and ol, and the .item blocks for corrections. For a port, use the port's sections. -->
+  <h2>{{SECTION}}</h2>
+  <ul>
+    <li>{{ITEM}}</li>
+  </ul>
+</main>
+</body>
+</html>
