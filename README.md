@@ -121,9 +121,9 @@ is reported instead of being quietly fixed.
 
 ## Credits
 
-The spec format draws on [OpenSpec](https://openspec.dev), the [EARS](https://alistairmavin.com/ears/) rule syntax,
+The spec format draws on [OpenSpec](https://openspec.dev), the [EARS](https://alistairmavin.com/ears/) rules syntax,
 and the discussion of spec-driven development tools on
-[Martin Fowler's site](https://martinfowler.com/articles/exploring-gen-ai/sdd-3-tools.html).
+[Martin Fowler's website](https://martinfowler.com/articles/exploring-gen-ai/sdd-3-tools.html).
 
 ## License
 
